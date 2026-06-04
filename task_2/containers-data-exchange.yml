@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: pv-pvc-deploy
+spec:
+  selector:
+    matchLabels:
+      app: pv-pvc-pod
+  template:
+    metadata:
+      labels:
+        app: pv-pvc-pod
+    spec:
+      containers:
+      - name: busybox
+        image: busybox:1.28
+        command: ['sh', '-c', "while true; do date >> /date/task2/date; sleep 5; done"]
+        ports:
+        - containerPort: 2000
+        volumeMounts:
+        - name: pv-pvc-volume
+          mountPath: /date/task2
+      - name: multitool
+        image: wbitt/network-multitool
+        env:
+        - name: HTTP_PORT
+          value: "8080"
+        ports:
+        - containerPort: 8080
+        volumeMounts:
+        - name: pv-pvc-volume
+          mountPath: /date/task2
+      volumes:
+      - name: pv-pvc-volume
+        persistentVolumeClaim:
+          claimName: my-pvc
+

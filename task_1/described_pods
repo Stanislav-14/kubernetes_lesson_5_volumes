@@ -1,0 +1,81 @@
+Name:             data-exchange-deploy-7b6884f987-pnpml
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             minikube/192.168.49.2
+Start Time:       Wed, 03 Jun 2026 22:56:22 +0300
+Labels:           app=data-exchange-pod
+                  pod-template-hash=7b6884f987
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.128
+IPs:
+  IP:           10.244.0.128
+Controlled By:  ReplicaSet/data-exchange-deploy-7b6884f987
+Containers:
+  busybox:
+    Container ID:  docker://5e40b029fcb1ee2d7443c7d4fd4fe9df1e428c6048c51901d409a929e570a8b4
+    Image:         busybox:1.28
+    Image ID:      docker-pullable://busybox@sha256:141c253bc4c3fd0a201d32dc1f493bcf3fff003b6df416dea4f41046e0f37d47
+    Port:          2000/TCP
+    Host Port:     0/TCP
+    Command:
+      sh
+      -c
+      while true; do date >> /datefile/date; sleep 5; done
+    State:          Running
+      Started:      Wed, 03 Jun 2026 22:56:23 +0300
+    Ready:          True
+    Restart Count:  0
+    Environment:    <none>
+    Mounts:
+      /datefile from exchange-volume (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-kc4pz (ro)
+  multitool:
+    Container ID:   docker://23b1c69f411b6ed738cce5fd57a74a3656a82a5e8f43b5f96ff5971f6b0a639d
+    Image:          wbitt/network-multitool
+    Image ID:       docker-pullable://wbitt/network-multitool@sha256:db2810fe2c8d36db074eab5d98fbf861c8ed55e0786d648d3477b3de9135632e
+    Port:           8080/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Wed, 03 Jun 2026 22:56:25 +0300
+    Ready:          True
+    Restart Count:  0
+    Environment:
+      HTTP_PORT:  8080
+    Mounts:
+      /datefile from exchange-volume (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-kc4pz (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       True 
+  ContainersReady             True 
+  PodScheduled                True 
+Volumes:
+  exchange-volume:
+    Type:          HostPath (bare host directory volume)
+    Path:          /datefile
+    HostPathType:  
+  kube-api-access-kc4pz:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    Optional:                false
+    DownwardAPI:             true
+QoS Class:                   BestEffort
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type    Reason     Age   From               Message
+  ----    ------     ----  ----               -------
+  Normal  Scheduled  74s   default-scheduler  Successfully assigned default/data-exchange-deploy-7b6884f987-pnpml to minikube
+  Normal  Pulled     74s   kubelet            spec.containers{busybox}: Container image "busybox:1.28" already present on machine and can be accessed by the pod
+  Normal  Created    74s   kubelet            spec.containers{busybox}: Container created
+  Normal  Started    74s   kubelet            spec.containers{busybox}: Container started
+  Normal  Pulling    74s   kubelet            spec.containers{multitool}: Pulling image "wbitt/network-multitool"
+  Normal  Pulled     72s   kubelet            spec.containers{multitool}: Successfully pulled image "wbitt/network-multitool" in 1.634s (1.634s including waiting). Image size: 323938137 bytes.
+  Normal  Created    72s   kubelet            spec.containers{multitool}: Container created
+  Normal  Started    72s   kubelet            spec.containers{multitool}: Container started
